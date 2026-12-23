@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenSight — Screening & Baseline Data Review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◎</div>
+    <div>
+      <h1>ScreenSight</h1>
+      <p>Integrated Screening &amp; Baseline Data Review · Team SoloCircuit · NEST 3.0 PS-02</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="badge-synthetic" title="All records in this demo are generated synthetic data. No real patient data.">SYNTHETIC DEMO DATA</span>
+    <button id="btn-refresh" class="btn ghost" title="Simulate an LSH/DTS vendor refresh">↻ Simulate vendor refresh</button>
+    <button id="btn-reset" class="btn ghost" title="Clear saved issue workflow">Reset workflow</button>
+  </div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Key metrics"></section>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="dashboard" role="tab">Dashboard</button>
+  <button class="tab" data-tab="issues" role="tab">Issues <span id="tab-issue-count" class="pill"></span></button>
+  <button class="tab" data-tab="queue" role="tab">Weekly review queue</button>
+  <button class="tab" data-tab="rules" role="tab">Gap rules</button>
+  <button class="tab" data-tab="audit" role="tab">Audit trail</button>
+</nav>
+
+<section class="filters card">
+  <label>Search <input id="f-q" type="search" placeholder="Subject, rule, detail…"></label>
+  <label>Site <select id="f-site"><option value="">All sites</option></select></label>
+  <label>Subject status <select id="f-status"><option value="">All statuses</option></select></label>
+  <label>Severity <select id="f-severity">
+    <option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+  </select></label>
+  <label>Rule <select id="f-rule"><option value="">All rules</option></select></label>
+  <label>Workflow <select id="f-state">
+    <option value="">Open + resolved</option><option>Open</option><option>In progress</option><option>Resolved</option>
+  </select></label>
+</section>
+
+<main>
+  <section id="view-dashboard" class="view">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Open gaps by severity</h2>
+        <div id="chart-severity"></div>
+        <h2 style="margin-top:18px">Open gaps by site</h2>
+        <div id="chart-site"></div>
+      </div>
+      <div class="card">
+        <h2>How it works</h2>
+        <ol class="how">
+          <li><strong>Ingest</strong> — screening CRF + vendor lab/ECG feeds on the LSH/DTS refresh cadence.</li>
+          <li><strong>Reconcile</strong> — every CRF record is matched against vendor feeds; mismatches, missing and stale records are flagged with evidence.</li>
+          <li><strong>Resolve</strong> — gaps become owned issues with comments and a full audit trail, worked from the weekly review queue.</li>
+        </ol>
+        <p class="muted">Not another dashboard — a reconciliation and gap-resolution workflow for Data Management + Clinical Development.</p>
+        <p class="muted" id="feed-meta"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Subjects <span class="muted" id="subject-count"></span></h2>
+      <div class="table-wrap"><table id="subject-table">
+        <thead><tr><th>Subject</th><th>Site</th><th>Status</th><th>Screened</th><th>Consent</th><th>Eligibility</th><th>CRF lab</th><th>CRF ECG</th><th>Open gaps</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="view-issues" class="view hidden">
+    <p class="muted" id="issue-count"></p>
+    <div id="issue-list"></div>
+  </section>
+
+  <section id="view-queue" class="view hidden">
+    <div class="card">
+      <h2>Weekly review queue</h2>
+      <p class="muted">The 25 most severe, oldest open gaps — the agenda for the weekly Data Management + Clinical Development review. Work them top-down; assign, comment and resolve without leaving this page.</p>
+    </div>
+    <div id="queue-list"></div>
+  </section>
+
+  <section id="view-rules" class="view hidden">
+    <div class="card"><h2>Gap rules (11)</h2><div id="rules-list"></div></div>
+  </section>
+
+  <section id="view-audit" class="view hidden">
+    <div class="card"><h2>Audit trail</h2>
+      <p class="muted">Every assignment, comment and status change is recorded here and saved in this browser (localStorage). Nothing leaves your computer.</p>
+      <div id="audit-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  ScreenSight MVP · SoloCircuit · Synthetic data only — no real patient data · Works fully offline
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
